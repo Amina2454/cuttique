@@ -1,0 +1,401 @@
+font-family:'DM Sans',sans-serif;
+}
+header{
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  letter-spacing:3px;
+}
+nav{display:flex;gap:28px;font-size:11px;letter-spacing:2px}
+nav a{color:inherit;text-decoration:none}
+.hero{
+  padding:75px 7% 65px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.eyebrow{
+  letter-spacing:4px;font-size:10px;color:var(--grey);
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,7vw,90px);
+  line-height:1.04;
+  font-weight:400;
+  margin:24px 0;
+}
+h1 i{color:#9b8973}
+.hero p{color:#77736b;line-height:1.9;max-width:410px;font-size:14px}
+.hero-img{
+  height:440px;
+  background:#e3ded4;
+  overflow:hidden;
+}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.btn{
+  background:var(--black);color:white;border:0;
+  padding:17px 27px;letter-spacing:2px;
+  font-size:10px;cursor:pointer;margin-top:20px;
+}
+.section{
+  padding:65px 7%;
+  border-top:1px solid var(--line);
+}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:end;margin-bottom:35px;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:40px;font-weight:400;margin:10px 0;
+}
+.step{
+  color:#a19b90;font-size:10px;letter-spacing:2px;
+}
+.studio{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:45px;
+}
+.field{margin-bottom:24px}
+label{
+  display:block;font-size:10px;
+  letter-spacing:1.5px;margin-bottom:10px;
+}
+input,select{
+  width:100%;padding:15px;
+  border:1px solid var(--line);
+  background:var(--white);outline:none;
+  font-family:inherit;font-size:13px;
+}
+input:focus,select:focus{border-color:#82715c}
+.types{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.type{
+  background:var(--white);border:1px solid var(--line);
+  padding:20px 8px;text-align:center;cursor:pointer;
+  transition:.2s;
+}
+.type.active{background:var(--black);color:white}
+.type .symbol{font-size:28px;margin-bottom:12px}
+.type span{font-size:10px;letter-spacing:1px}
+.preview{
+  background:#e8e3d9;min-height:420px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;padding:25px;
+}
+.preview svg{width:100%;max-height:350px}
+.preview-caption{
+  font-family:'Playfair Display',serif;
+  font-size:20px;margin-top:15px;
+}
+.result-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+.result-card{
+  background:var(--white);padding:25px;
+  border:1px solid var(--line);
+}
+.result-card svg{width:100%;height:330px}
+.result-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:23px;font-weight:400;
+}
+.small{font-size:11px;color:var(--grey);line-height:1.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{
+  padding:13px 18px;border:1px solid var(--black);
+  background:transparent;cursor:pointer;font-size:10px;
+  letter-spacing:1px;
+}
+.actions button.dark{background:var(--black);color:white}
+footer{
+  background:var(--black);color:white;
+  padding:55px 7%;text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+}
+footer p{font:10px 'DM Sans';letter-spacing:3px;color:#aaa}
+@media(max-width:700px){
+ nav{display:none}
+ .hero,.studio,.result-grid{grid-template-columns:1fr}
+ .hero{padding-top:45px}
+ .hero-img{height:350px}
+ .section{padding:45px 5%}
+ .types{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">BI CUTTIQUE.</div>
+  <nav>
+    <a href="#studio">THE STUDIO</a>
+    <a href="#patterns">PATTERNS</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+  <span style="font-size:10px;letter-spacing:2px">EST. 2026</span>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">YOUR BODY. YOUR DESIGN. YOUR ATELIER.</div>
+    <h1>Fashion<br>made <i>personal.</i></h1>
+    <p>
+      Discover the art of creating your own wardrobe.
+      Choose a silhouette, enter your measurements,
+      and turn your vision into a sewing pattern.
+    </p>
+    <a href="#studio"><button class="btn">ENTER THE ATELIER →</button></a>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="Fashion editorial">
+  </div>
+</section>
+
+<section class="section" id="studio">
+  <div class="section-head">
+    <div>
+      <div class="step">01 — DESIGN YOUR GARMENT</div>
+      <h2>The Creative Studio</h2>
+    </div>
+    <span class="small">MADE TO MEASURE</span>
+  </div>
+
+  <div class="studio">
+    <div>
+      <div class="field">
+        <label>SELECT YOUR GARMENT</label>
+        <div class="types" id="types">
+          <div class="type active" data-type="dress"><div class="symbol">♙</div><span>DRESS</span></div>
+          <div class="type" data-type="skirt"><div class="symbol">♧</div><span>SKIRT</span></div>
+          <div class="type" data-type="trousers"><div class="symbol">♜</div><span>TROUSERS</span></div>
+          <div class="type" data-type="blouse"><div class="symbol">♧</div><span>BLOUSE</span></div>
+          <div class="type" data-type="jacket"><div class="symbol">♢</div><span>JACKET</span></div>
+          <div class="type" data-type="coat"><div class="symbol">◇</div><span>COAT</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>YOUR HEIGHT (CM)</label>
+        <input type="number" id="height" value="165" min="120" max="220">
+      </div>
+      <div class="field">
+        <label>YOUR WEIGHT (KG)</label>
+        <input type="number" id="weight" value="55" min="25" max="250">
+      </div>
+      <div class="field">
+        <label>BUST / CHEST (CM)</label>
+        <input type="number" id="bust" placeholder="e.g. 86">
+      </div>
+      <div class="field">
+        <label>WAIST (CM)</label>
+        <input type="number" id="waist" placeholder="e.g. 68">
+      </div>
+      <div class="field">
+        <label>HIPS (CM)</label>
+        <input type="number" id="hips" placeholder="e.g. 94">
+      </div>
+      <div class="field">
+        <label>DESIRED SILHOUETTE</label>
+        <select id="fit">
+          <option value="regular">Regular fit</option>
+          <option value="slim">Slim fit</option>
+          <option value="oversized">Oversized</option>
+        </select>
+      </div>
+      <button class="btn" onclick="generate()">GENERATE MY DESIGN →</button>
+    </div>
+
+    <div>
+      <div class="preview" id="preview">
+        <svg viewBox="0 0 300 360">
+          <path d="M110 45 L145 65 L155 65 L190 45 L220 95 L195 120 L180 100 L205 320 L95 320 L120 100 L105 120 L80 95Z"
+          fill="#b8a58f" stroke="#51473d" stroke-width="2"/>
+          <path d="M145 65 L150 85 L155 65" fill="none" stroke="#51473d"/>
+        </svg>
+        <div class="preview-caption" id="previewName">The Classic Dress</div>
+        <div class="small">YOUR DESIGN PREVIEW</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="patterns">
+  <div class="section-head">
+    <div>
+      <div class="step">02 — YOUR CUSTOM PATTERN</div>
+      <h2>The Pattern Room</h2>
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-card">
+      <h3>Garment Illustration</h3>
+      <div id="garmentResult" class="small">
+        Your fashion illustration will appear here.
+      </div>
+    </div>
+    <div class="result-card">
+      <h3>Technical Pattern</h3>
+      <div id="patternResult" class="small">
+        Your sewing pattern will appear here.
+      </div>
+    </div>
+  </div>
+  <div class="actions" style="margin-top:25px">
+    <button class="dark" onclick="downloadPattern()">DOWNLOAD PATTERN SVG</button>
+    <button onclick="window.print()">PRINT PATTERN</button>
+  </div>
+  <p class="small" id="status" style="margin-top:20px">
+    Select your garment and enter your measurements to begin.
+  </p>
+</section>
+
+<footer id="about">
+  BI CUTTIQUE.
+  <p>THE ART OF PERSONAL FASHION — EST. 2026</p>
+</footer>
+
+<script>
+let selected = 'dress';
+let currentSVG = '';
+
+const names = {
+ dress:'The Classic Dress',
+ skirt:'The Modern Skirt',
+ trousers:'The Tailored Trousers',
+ blouse:'The Essential Blouse',
+ jacket:'The Structured Jacket',
+ coat:'The Signature Coat'
+};
+
+document.querySelectorAll('.type').forEach(el=>{
+ el.addEventListener('click',()=>{
+   document.querySelectorAll('.type').forEach(x=>x.classList.remove('active'));
+   el.classList.add('active');
+   selected=el.dataset.type;
+   document.getElementById('previewName').textContent=names[selected];
+   updatePreview();
+ });
+});
+
+function garmentSVG(type){
+ let shapes={
+ dress:'<path d="M125 45 L150 60 L175 45 L210 100 L185 115 L175 95 L215 320 L85 320 L125 95 L115 115 L90 100Z"/>',
+ skirt:'<path d="M105 65 L195 65 L235 320 L65 320Z"/>',
+ trousers:'<path d="M95 55 L205 55 L195 165 L185 320 L135 320 L125 165 L115 320 L65 320 L85 165Z"/>',
+ blouse:'<path d="M110 45 L145 60 L155 60 L190 45 L225 115 L190 130 L180 100 L185 270 L115 270 L120 100 L110 130 L75 115Z"/>',
+ jacket:'<path d="M105 40 L145 55 L155 55 L195 40 L235 120 L190 145 L180 100 L190 320 L110 320 L120 100 L110 145 L65 120Z"/>',
+ coat:'<path d="M105 35 L145 55 L155 55 L195 35 L235 115 L195 140 L180 95 L205 335 L95 335 L120 95 L105 140 L65 115Z"/>'
+ };
+ return `<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+ <rect width="300" height="360" fill="#e8e3d9"/>
+ <g fill="#b6a18a" stroke="#574b3f" stroke-width="2">${shapes[type]}</g>
+ <path d="M150 60 L150 320" stroke="#796b5c" stroke-width="1" stroke-dasharray="4 5"/>
+ <path d="M110 140 L190 140" stroke="#796b5c" fill="none"/>
+ </svg>`;
+}
+
+function updatePreview(){
+ document.getElementById('preview').innerHTML =
+ garmentSVG(selected)+
+ `<div class="preview-caption">${names[selected]}</div>
+ <div class="small">YOUR DESIGN PREVIEW</div>`;
+}
+
+function generate(){
+ let h=+document.getElementById('height').value;
+ let w=+document.getElementById('weight').value;
+ let b=+document.getElementById('bust').value;
+ let wa=+document.getElementById('waist').value;
+ let hip=+document.getElementById('hips').value;
+ let fit=document.getElementById('fit').value;
+
+ if(!h || !w || h<120 || h>220 || w<25 || w>250){
+   alert('Please enter valid height and weight.');
+   return;
+ }
+ if(!b || !wa || !hip || b<40 || b>180 || wa<35 || wa>180 || hip<40 || hip>200){
+   alert('Please enter valid bust, waist and hip measurements.');
+   return;
+ }
+
+ let ease=fit==='oversized'?12:fit==='slim'?2:6;
+ let scale=2;
+ let bustWidth=(b+ease)/4*scale;
+ let waistWidth=(wa+ease)/4*scale;
+ let hipWidth=(hip+ease)/4*scale;
+ let length=h*0.75;
+
+ let pieces = selected==='trousers'
+ ? ['Front leg','Back leg','Waistband']
+ : selected==='skirt'
+ ? ['Front panel','Back panel','Waistband']
+ : ['Front bodice','Back bodice','Sleeve','Skirt / body panel'];
+
+ let colors='#b49f87';
+
+ let clothing=garmentSVG(selected);
+ document.getElementById('garmentResult').innerHTML=
+ clothing+`<p class="small">${names[selected]} · ${fit.toUpperCase()}</p>`;
+
+ let pattern=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+ <rect width="900" height="650" fill="#fffefa"/>
+ <text x="35" y="40" font-size="21" font-family="serif">BI CUTTIQUE — ${selected.toUpperCase()} PATTERN</text>
+ <text x="35" y="65" font-size="12" fill="#777">MEASUREMENT-BASED DRAFT · NOT A VERIFIED PRODUCTION PATTERN</text>
+ <g fill="#eee9df" stroke="#252522" stroke-width="2">
+ <path d="M80 140 L230 140 L255 390 L55 390Z"/>
+ <path d="M330 140 L480 140 L505 390 L305 390Z"/>
+ <path d="M590 160 L750 160 L750 300 L590 300Z"/>
+ </g>
+ <g stroke="#a28b72" stroke-dasharray="6 5" fill="none">
+ <path d="M155 140 V390 M405 140 V390 M670 160 V300"/>
+ </g>
+ <g fill="#242321" font-size="14" font-family="sans-serif">
+ <text x="120" y="415">FRONT PIECE</text>
+ <text x="370" y="415">BACK PIECE</text>
+ <text x="620" y="325">EXTRA PIECE</text>
+ <text x="55" y="475">Bust: ${b} cm</text>
+ <text x="55" y="500">Waist: ${wa} cm</text>
+ <text x="55" y="525">Hips: ${hip} cm</text>
+ <text x="55" y="550">Height: ${h} cm</text>
+ <text x="55" y="575">Weight: ${w} kg</text>
+ <text x="55" y="615" font-size="11">SCHEMATIC PREVIEW — NOT TO SCALE. TEST FIT BEFORE CUTTING FABRIC.</text>
+ </g>
+ </svg>`;
+
+ currentSVG=pattern;
+ document.getElementById('patternResult').innerHTML=pattern;
+ document.getElementById('status').textContent=
+ 'Design created. Measurements and schematic are ready for review. This is a visual prototype, not a validated sewing pattern.';
+ document.getElementById('patterns').scrollIntoView({behavior:'smooth'});
+}
+
+function downloadPattern(){
+ if(!currentSVG){
+   alert('Generate your design first.');
+   return;
+ }
+ let blob=new Blob([currentSVG],{type:'image/svg+xml'});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+ a.href=url;
+ a.download='bi-cuttique-pattern.svg';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
