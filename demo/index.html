@@ -1,401 +1,351 @@
-font-family:'DM Sans',sans-serif;
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUTTIQUE — The Art of Dressing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--cream:#f8f5ef;
+--black:#211e1b;
+--brown:#877764;
+--gold:#b49a78;
+--line:#ded6ca;
 }
-header{
-  height:76px;
-  padding:0 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--black);font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+
+nav{
+height:82px;padding:0 7%;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid var(--line);
 }
-.logo{
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  letter-spacing:3px;
-}
-nav{display:flex;gap:28px;font-size:11px;letter-spacing:2px}
-nav a{color:inherit;text-decoration:none}
+.logo{font-family:'Cormorant Garamond',serif;font-size:38px;letter-spacing:6px}
+.links{display:flex;gap:32px;font-size:10px;letter-spacing:2px}
+.links a:hover{color:var(--gold)}
+.nav-btn{border:1px solid var(--black);padding:13px 20px;background:transparent;letter-spacing:2px;font-size:10px;cursor:pointer}
+
 .hero{
-  padding:75px 7% 65px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
+min-height:690px;display:grid;grid-template-columns:1fr 1fr;
+gap:6%;align-items:center;padding:60px 7%;
 }
-.eyebrow{
-  letter-spacing:4px;font-size:10px;color:var(--grey);
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--brown);margin-bottom:28px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(75px,9vw,120px);font-weight:300;line-height:.82}
+.hero h1 em{color:var(--brown)}
+.hero p{max-width:390px;margin-top:35px;font-size:13px;line-height:2;color:#82796e}
+.btn{display:inline-block;margin-top:35px;padding:17px 28px;background:var(--black);color:white;font-size:10px;letter-spacing:2px;border:1px solid var(--black);cursor:pointer}
+.btn:hover{background:transparent;color:var(--black)}
+.hero-photo{height:560px;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.marquee{padding:23px;text-align:center;border-block:1px solid var(--line);font-family:'Cormorant Garamond',serif;letter-spacing:5px;font-size:20px;color:var(--brown)}
+
+.section{padding:105px 7%}
+.heading{text-align:center;margin-bottom:55px}
+.heading h2,.studio-heading h2{font-family:'Cormorant Garamond',serif;font-size:65px;font-weight:400}
+.heading p,.studio-heading p{font-size:11px;letter-spacing:2px;color:var(--brown);margin-top:12px}
+.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.collection{cursor:pointer}
+.collection img{width:100%;height:390px;object-fit:cover;transition:.6s}
+.collection:hover img{transform:scale(1.03)}
+.collection-info{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.collection-info h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400}
+.collection-info span{font-size:10px;letter-spacing:2px;color:var(--brown)}
+
+.studio{background:#ebe5da;padding:100px 7%}
+.studio-heading{text-align:center;margin-bottom:55px}
+.studio-box{max-width:1100px;margin:auto;background:var(--cream);display:grid;grid-template-columns:1fr 1fr}
+.form{padding:42px}
+.form h3{font-family:'Cormorant Garamond',serif;font-size:39px;font-weight:400}
+.form p{font-size:12px;color:#82796e;line-height:1.9;margin:12px 0 30px}
+.group{margin-bottom:22px}
+.group label{display:block;font-size:10px;letter-spacing:1.5px;margin-bottom:9px}
+.group input,.group select{width:100%;height:48px;padding:0 13px;border:1px solid var(--line);background:transparent;outline:none}
+.group input:focus,.group select:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.generate{height:55px;width:100%;background:var(--black);color:white;border:1px solid var(--black);letter-spacing:2px;font-size:10px;cursor:pointer}
+.generate:hover{background:transparent;color:var(--black)}
+.preview{padding:40px 30px;background:#f0ece3;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.preview h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;margin-bottom:20px}
+.paper{width:100%;min-height:400px;background:white;background-image:radial-gradient(#ddd5c9 .7px,transparent .7px);background-size:14px 14px;display:flex;align-items:center;justify-content:center;padding:12px}
+.paper svg{width:100%;max-height:440px}
+.actions{display:flex;gap:10px;width:100%;margin-top:20px}
+.actions button{flex:1;padding:14px 5px;border:1px solid var(--black);background:transparent;font-size:9px;cursor:pointer}
+.actions button:hover{background:var(--black);color:white}
+.note{font-size:10px;line-height:1.7;color:var(--brown);text-align:center;margin-top:18px}
+
+.about{padding:110px 10%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.about img{width:100%;height:470px;object-fit:cover}
+.about h2{font-family:'Cormorant Garamond',serif;font-size:68px;line-height:.95;font-weight:400}
+.about p{font-size:13px;color:#82796e;line-height:2;margin-top:25px}
+
+footer{background:#24211e;color:var(--cream);padding:65px 7% 30px;text-align:center}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:50px;letter-spacing:8px}
+footer p{font-size:10px;letter-spacing:2px;color:#aaa197;margin-top:15px}
+.footer-bottom{border-top:1px solid #49433d;margin-top:45px;padding-top:25px;font-size:10px;color:#92877d}
+
+@media(max-width:800px){
+.links{display:none}
+.hero{grid-template-columns:1fr}
+.hero-photo{height:460px}
+.collections{grid-template-columns:1fr 1fr}
+.studio-box{grid-template-columns:1fr}
+.about{grid-template-columns:1fr}
 }
-h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(48px,7vw,90px);
-  line-height:1.04;
-  font-weight:400;
-  margin:24px 0;
+@media(max-width:480px){
+.logo{font-size:27px}
+.hero h1{font-size:76px}
+.collections{grid-template-columns:1fr}
+.collection img{height:420px}
+.form{padding:28px 20px}
+.preview{padding:25px 15px}
+.heading h2,.studio-heading h2{font-size:48px}
+.section{padding:70px 7%}
 }
-h1 i{color:#9b8973}
-.hero p{color:#77736b;line-height:1.9;max-width:410px;font-size:14px}
-.hero-img{
-  height:440px;
-  background:#e3ded4;
-  overflow:hidden;
-}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-.btn{
-  background:var(--black);color:white;border:0;
-  padding:17px 27px;letter-spacing:2px;
-  font-size:10px;cursor:pointer;margin-top:20px;
-}
-.section{
-  padding:65px 7%;
-  border-top:1px solid var(--line);
-}
-.section-head{
-  display:flex;justify-content:space-between;
-  align-items:end;margin-bottom:35px;
-}
-h2{
-  font-family:'Playfair Display',serif;
-  font-size:40px;font-weight:400;margin:10px 0;
-}
-.step{
-  color:#a19b90;font-size:10px;letter-spacing:2px;
-}
-.studio{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:45px;
-}
-.field{margin-bottom:24px}
-label{
-  display:block;font-size:10px;
-  letter-spacing:1.5px;margin-bottom:10px;
-}
-input,select{
-  width:100%;padding:15px;
-  border:1px solid var(--line);
-  background:var(--white);outline:none;
-  font-family:inherit;font-size:13px;
-}
-input:focus,select:focus{border-color:#82715c}
-.types{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-.type{
-  background:var(--white);border:1px solid var(--line);
-  padding:20px 8px;text-align:center;cursor:pointer;
-  transition:.2s;
-}
-.type.active{background:var(--black);color:white}
-.type .symbol{font-size:28px;margin-bottom:12px}
-.type span{font-size:10px;letter-spacing:1px}
-.preview{
-  background:#e8e3d9;min-height:420px;
-  display:flex;align-items:center;justify-content:center;
-  flex-direction:column;padding:25px;
-}
-.preview svg{width:100%;max-height:350px}
-.preview-caption{
-  font-family:'Playfair Display',serif;
-  font-size:20px;margin-top:15px;
-}
-.result-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:25px;
-}
-.result-card{
-  background:var(--white);padding:25px;
-  border:1px solid var(--line);
-}
-.result-card svg{width:100%;height:330px}
-.result-card h3{
-  font-family:'Playfair Display',serif;
-  font-size:23px;font-weight:400;
-}
-.small{font-size:11px;color:var(--grey);line-height:1.8}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions button{
-  padding:13px 18px;border:1px solid var(--black);
-  background:transparent;cursor:pointer;font-size:10px;
-  letter-spacing:1px;
-}
-.actions button.dark{background:var(--black);color:white}
-footer{
-  background:var(--black);color:white;
-  padding:55px 7%;text-align:center;
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-}
-footer p{font:10px 'DM Sans';letter-spacing:3px;color:#aaa}
-@media(max-width:700px){
- nav{display:none}
- .hero,.studio,.result-grid{grid-template-columns:1fr}
- .hero{padding-top:45px}
- .hero-img{height:350px}
- .section{padding:45px 5%}
- .types{grid-template-columns:repeat(2,1fr)}
-}
+
 </style>
 </head>
-
 <body>
-<header>
-  <div class="logo">BI CUTTIQUE.</div>
-  <nav>
-    <a href="#studio">THE STUDIO</a>
-    <a href="#patterns">PATTERNS</a>
-    <a href="#about">ABOUT</a>
-  </nav>
-  <span style="font-size:10px;letter-spacing:2px">EST. 2026</span>
-</header>
 
-<section class="hero">
-  <div>
-    <div class="eyebrow">YOUR BODY. YOUR DESIGN. YOUR ATELIER.</div>
-    <h1>Fashion<br>made <i>personal.</i></h1>
-    <p>
-      Discover the art of creating your own wardrobe.
-      Choose a silhouette, enter your measurements,
-      and turn your vision into a sewing pattern.
-    </p>
-    <a href="#studio"><button class="btn">ENTER THE ATELIER →</button></a>
-  </div>
-  <div class="hero-img">
-    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="Fashion editorial">
-  </div>
+<nav>
+<div class="logo">CUTTIQUE.</div>
+<div class="links">
+<a href="#home">HOME</a>
+<a href="#collection">COLLECTIONS</a>
+<a href="#studio">PATTERN STUDIO</a>
+<a href="#about">OUR STORY</a>
+</div>
+<a href="#studio"><button class="nav-btn">CREATE YOUR FIT ↗</button></a>
+</nav>
+
+<section class="hero" id="home">
+<div>
+<div class="eyebrow">THE ART OF PERSONAL STYLE · EST. 2026</div>
+<h1>Wear<br>your<br><em>story.</em></h1>
+<p>Fashion is not about fitting into a size. It is about creating something that belongs to you. Discover your silhouette, choose your design, and create a garment around your own measurements.</p>
+<a class="btn" href="#studio">DISCOVER YOUR STYLE →</a>
+</div>
+<div class="hero-photo">
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1100" alt="Fashion editorial">
+</div>
 </section>
 
-<section class="section" id="studio">
-  <div class="section-head">
-    <div>
-      <div class="step">01 — DESIGN YOUR GARMENT</div>
-      <h2>The Creative Studio</h2>
-    </div>
-    <span class="small">MADE TO MEASURE</span>
-  </div>
+<div class="marquee">CUT YOUR OWN STYLE · CREATE YOUR OWN STORY · CUTTIQUE</div>
 
-  <div class="studio">
-    <div>
-      <div class="field">
-        <label>SELECT YOUR GARMENT</label>
-        <div class="types" id="types">
-          <div class="type active" data-type="dress"><div class="symbol">♙</div><span>DRESS</span></div>
-          <div class="type" data-type="skirt"><div class="symbol">♧</div><span>SKIRT</span></div>
-          <div class="type" data-type="trousers"><div class="symbol">♜</div><span>TROUSERS</span></div>
-          <div class="type" data-type="blouse"><div class="symbol">♧</div><span>BLOUSE</span></div>
-          <div class="type" data-type="jacket"><div class="symbol">♢</div><span>JACKET</span></div>
-          <div class="type" data-type="coat"><div class="symbol">◇</div><span>COAT</span></div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>YOUR HEIGHT (CM)</label>
-        <input type="number" id="height" value="165" min="120" max="220">
-      </div>
-      <div class="field">
-        <label>YOUR WEIGHT (KG)</label>
-        <input type="number" id="weight" value="55" min="25" max="250">
-      </div>
-      <div class="field">
-        <label>BUST / CHEST (CM)</label>
-        <input type="number" id="bust" placeholder="e.g. 86">
-      </div>
-      <div class="field">
-        <label>WAIST (CM)</label>
-        <input type="number" id="waist" placeholder="e.g. 68">
-      </div>
-      <div class="field">
-        <label>HIPS (CM)</label>
-        <input type="number" id="hips" placeholder="e.g. 94">
-      </div>
-      <div class="field">
-        <label>DESIRED SILHOUETTE</label>
-        <select id="fit">
-          <option value="regular">Regular fit</option>
-          <option value="slim">Slim fit</option>
-          <option value="oversized">Oversized</option>
-        </select>
-      </div>
-      <button class="btn" onclick="generate()">GENERATE MY DESIGN →</button>
-    </div>
-
-    <div>
-      <div class="preview" id="preview">
-        <svg viewBox="0 0 300 360">
-          <path d="M110 45 L145 65 L155 65 L190 45 L220 95 L195 120 L180 100 L205 320 L95 320 L120 100 L105 120 L80 95Z"
-          fill="#b8a58f" stroke="#51473d" stroke-width="2"/>
-          <path d="M145 65 L150 85 L155 65" fill="none" stroke="#51473d"/>
-        </svg>
-        <div class="preview-caption" id="previewName">The Classic Dress</div>
-        <div class="small">YOUR DESIGN PREVIEW</div>
-      </div>
-    </div>
-  </div>
+<section class="section" id="collection">
+<div class="heading">
+<div class="eyebrow">CURATED FOR YOUR INDIVIDUALITY</div>
+<h2>The Collections</h2>
+<p>Find your silhouette. Define your style.</p>
+</div>
+<div class="collections">
+<div class="collection" onclick="choose('skirt')">
+<img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=700" alt="Skirts">
+<div class="collection-info"><h3>The Skirts</h3><span>01 / EXPLORE</span></div>
+</div>
+<div class="collection" onclick="choose('top')">
+<img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=700" alt="Tops">
+<div class="collection-info"><h3>The Tops</h3><span>02 / EXPLORE</span></div>
+</div>
+<div class="collection" onclick="choose('dress')">
+<img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700" alt="Dresses">
+<div class="collection-info"><h3>The Dresses</h3><span>03 / EXPLORE</span></div>
+</div>
+</div>
 </section>
 
-<section class="section" id="patterns">
-  <div class="section-head">
-    <div>
-      <div class="step">02 — YOUR CUSTOM PATTERN</div>
-      <h2>The Pattern Room</h2>
-    </div>
-  </div>
+<section class="studio" id="studio">
+<div class="studio-heading">
+<div class="eyebrow">YOUR BODY. YOUR DESIGN.</div>
+<h2>The Pattern Studio</h2>
+<p>Designed around your measurements.</p>
+</div>
 
-  <div class="result-grid">
-    <div class="result-card">
-      <h3>Garment Illustration</h3>
-      <div id="garmentResult" class="small">
-        Your fashion illustration will appear here.
-      </div>
-    </div>
-    <div class="result-card">
-      <h3>Technical Pattern</h3>
-      <div id="patternResult" class="small">
-        Your sewing pattern will appear here.
-      </div>
-    </div>
-  </div>
-  <div class="actions" style="margin-top:25px">
-    <button class="dark" onclick="downloadPattern()">DOWNLOAD PATTERN SVG</button>
-    <button onclick="window.print()">PRINT PATTERN</button>
-  </div>
-  <p class="small" id="status" style="margin-top:20px">
-    Select your garment and enter your measurements to begin.
-  </p>
+<div class="studio-box">
+<div class="form">
+<h3>Create your pattern.</h3>
+<p>Enter your measurements and choose your preferred garment to see a preliminary design preview.</p>
+
+<div class="group">
+<label>01 — SELECT GARMENT</label>
+<select id="garment">
+<option value="skirt">A-Line Skirt</option>
+<option value="straight">Straight Skirt</option>
+<option value="top">Sleeveless Top</option>
+<option value="dress">Simple Dress</option>
+</select>
+</div>
+
+<div class="two">
+<div class="group">
+<label>02 — HEIGHT (CM)</label>
+<input id="height" type="number" placeholder="165">
+</div>
+<div class="group">
+<label>03 — WEIGHT (KG)</label>
+<input id="weight" type="number" placeholder="55">
+</div>
+</div>
+
+<div class="group">
+<label>04 — BUST (CM)</label>
+<input id="bust" type="number" placeholder="Bust measurement">
+</div>
+<div class="group">
+<label>05 — WAIST (CM)</label>
+<input id="waist" type="number" placeholder="Waist measurement">
+</div>
+<div class="group">
+<label>06 — HIPS (CM)</label>
+<input id="hips" type="number" placeholder="Hip measurement">
+</div>
+<div class="group">
+<label>07 — GARMENT LENGTH (CM)</label>
+<input id="length" type="number" placeholder="60">
+</div>
+
+<button class="generate" onclick="generate()">GENERATE MY PATTERN →</button>
+</div>
+
+<div class="preview">
+<div class="eyebrow">YOUR PERSONAL DESIGN</div>
+<h3 id="patternName">Pattern Preview</h3>
+<div class="paper">
+<svg id="patternSvg" viewBox="0 0 300 400">
+<text x="150" y="120" text-anchor="middle" font-family="Georgia" font-size="20" fill="#887764">CUTTIQUE</text>
+<text x="150" y="150" text-anchor="middle" font-size="10" fill="#887764">YOUR DESIGN STARTS HERE</text>
+<path d="M100 190 L200 190 L180 300 L120 300 Z" fill="none" stroke="#b49a78" stroke-width="2" stroke-dasharray="5 3"/>
+</svg>
+</div>
+<div class="actions">
+<button onclick="downloadPattern()">DOWNLOAD SVG ↓</button>
+<button onclick="printPattern()">PRINT / PDF ↗</button>
+</div>
+<p class="note">Preliminary design illustration only. This is not a verified sewing pattern. Professional pattern drafting, fitting and seam allowances are needed before cutting fabric.</p>
+</div>
+</div>
 </section>
 
-<footer id="about">
-  BI CUTTIQUE.
-  <p>THE ART OF PERSONAL FASHION — EST. 2026</p>
+<section class="about" id="about">
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900" alt="Atelier">
+<div>
+<div class="eyebrow">THE CUTTIQUE PHILOSOPHY</div>
+<h2>Elegance is<br>personal.</h2>
+<p>We believe beautiful clothing begins with understanding the individual. Every body has its own proportions. Every person has their own story.</p>
+<p>CUTTIQUE celebrates the art of creating garments that feel personal, intentional and timeless.</p>
+<a class="btn" href="#studio">CREATE SOMETHING BEAUTIFUL →</a>
+</div>
+</section>
+
+<footer>
+<div class="footer-logo">CUTTIQUE.</div>
+<p>THE ART OF DRESSING · THE BEAUTY OF INDIVIDUALITY</p>
+<div class="footer-bottom">© 2026 CUTTIQUE. ALL RIGHTS RESERVED.</div>
 </footer>
 
 <script>
-let selected = 'dress';
-let currentSVG = '';
+let currentSVG='';
 
-const names = {
- dress:'The Classic Dress',
- skirt:'The Modern Skirt',
- trousers:'The Tailored Trousers',
- blouse:'The Essential Blouse',
- jacket:'The Structured Jacket',
- coat:'The Signature Coat'
-};
-
-document.querySelectorAll('.type').forEach(el=>{
- el.addEventListener('click',()=>{
-   document.querySelectorAll('.type').forEach(x=>x.classList.remove('active'));
-   el.classList.add('active');
-   selected=el.dataset.type;
-   document.getElementById('previewName').textContent=names[selected];
-   updatePreview();
- });
-});
-
-function garmentSVG(type){
- let shapes={
- dress:'<path d="M125 45 L150 60 L175 45 L210 100 L185 115 L175 95 L215 320 L85 320 L125 95 L115 115 L90 100Z"/>',
- skirt:'<path d="M105 65 L195 65 L235 320 L65 320Z"/>',
- trousers:'<path d="M95 55 L205 55 L195 165 L185 320 L135 320 L125 165 L115 320 L65 320 L85 165Z"/>',
- blouse:'<path d="M110 45 L145 60 L155 60 L190 45 L225 115 L190 130 L180 100 L185 270 L115 270 L120 100 L110 130 L75 115Z"/>',
- jacket:'<path d="M105 40 L145 55 L155 55 L195 40 L235 120 L190 145 L180 100 L190 320 L110 320 L120 100 L110 145 L65 120Z"/>',
- coat:'<path d="M105 35 L145 55 L155 55 L195 35 L235 115 L195 140 L180 95 L205 335 L95 335 L120 95 L105 140 L65 115Z"/>'
- };
- return `<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
- <rect width="300" height="360" fill="#e8e3d9"/>
- <g fill="#b6a18a" stroke="#574b3f" stroke-width="2">${shapes[type]}</g>
- <path d="M150 60 L150 320" stroke="#796b5c" stroke-width="1" stroke-dasharray="4 5"/>
- <path d="M110 140 L190 140" stroke="#796b5c" fill="none"/>
- </svg>`;
-}
-
-function updatePreview(){
- document.getElementById('preview').innerHTML =
- garmentSVG(selected)+
- `<div class="preview-caption">${names[selected]}</div>
- <div class="small">YOUR DESIGN PREVIEW</div>`;
+function choose(type){
+document.getElementById('garment').value=type;
+document.getElementById('studio').scrollIntoView({behavior:'smooth'});
 }
 
 function generate(){
- let h=+document.getElementById('height').value;
- let w=+document.getElementById('weight').value;
- let b=+document.getElementById('bust').value;
- let wa=+document.getElementById('waist').value;
- let hip=+document.getElementById('hips').value;
- let fit=document.getElementById('fit').value;
+const height=Number(document.getElementById('height').value);
+const weight=Number(document.getElementById('weight').value);
+const bust=Number(document.getElementById('bust').value);
+const waist=Number(document.getElementById('waist').value);
+const hips=Number(document.getElementById('hips').value);
+const length=Number(document.getElementById('length').value);
+const type=document.getElementById('garment').value;
 
- if(!h || !w || h<120 || h>220 || w<25 || w>250){
-   alert('Please enter valid height and weight.');
-   return;
- }
- if(!b || !wa || !hip || b<40 || b>180 || wa<35 || wa>180 || hip<40 || hip>200){
-   alert('Please enter valid bust, waist and hip measurements.');
-   return;
- }
+if(!height||!weight||!bust||!waist||!hips||!length){
+alert('Please fill in all measurements.');
+return;
+}
+if(height<100||height>230||weight<25||weight>250||bust<40||bust>180||waist<35||waist>180||hips<40||hips>200||length<15||length>180){
+alert('Please check your measurements.');
+return;
+}
+if(waist>=hips||waist>=bust){
+alert('Please check your measurements.');
+return;
+}
 
- let ease=fit==='oversized'?12:fit==='slim'?2:6;
- let scale=2;
- let bustWidth=(b+ease)/4*scale;
- let waistWidth=(wa+ease)/4*scale;
- let hipWidth=(hip+ease)/4*scale;
- let length=h*0.75;
+const w=Math.max(45,Math.min(125,waist*1.05));
+const l=Math.max(60,Math.min(240,length*2));
+let svg='';
+let title='';
 
- let pieces = selected==='trousers'
- ? ['Front leg','Back leg','Waistband']
- : selected==='skirt'
- ? ['Front panel','Back panel','Waistband']
- : ['Front bodice','Back bodice','Sleeve','Skirt / body panel'];
+const common=`
+<defs>
+<pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+<path d="M10 0H0V10" fill="none" stroke="#e8e1d6" stroke-width=".5"/>
+</pattern>
+</defs>
+<rect width="300" height="400" fill="url(#grid)"/>
+<text x="150" y="20" text-anchor="middle" font-family="Georgia" font-size="10" fill="#817263">CUTTIQUE — PERSONAL PATTERN</text>
+`;
 
- let colors='#b49f87';
+if(type==='skirt'||type==='straight'){
+title=type==='skirt'?'A-Line Skirt':'Straight Skirt';
+const bottom=type==='skirt'?Math.min(270,w+75):Math.min(220,w+20);
+svg=`
+${common}
+<path d="M${150-w/2} 65 L${150+w/2} 65 L${150+bottom/2} ${65+l} L${150-bottom/2} ${65+l} Z" fill="#e9dfd0" fill-opacity=".35" stroke="#9c8060" stroke-width="1.8"/>
+<path d="M150 65 V${65+l}" stroke="#b49a73" stroke-dasharray="4 4"/>
+<text x="150" y="50" text-anchor="middle" font-size="9" fill="#817263">WAISTLINE</text>
+<text x="150" y="385" text-anchor="middle" font-size="9" fill="#817263">LENGTH: ${length} CM</text>
+`;
+}
 
- let clothing=garmentSVG(selected);
- document.getElementById('garmentResult').innerHTML=
- clothing+`<p class="small">${names[selected]} · ${fit.toUpperCase()}</p>`;
+if(type==='top'||type==='dress'){
+title=type==='top'?'Sleeveless Top':'Simple Dress';
+const chest=Math.min(130,Math.max(65,bust*.65));
+const waistWidth=Math.min(115,Math.max(50,waist*.65));
+const hipWidth=Math.min(140,Math.max(65,hips*.65));
+const bottom=type==='dress'?hipWidth:waistWidth+10;
+const bottomY=type==='dress'?Math.min(350,100+l):Math.min(300,100+l);
+svg=`
+${common}
+<path d="M${150-chest/2} 65 Q150 78 ${150+chest/2} 65 L${150+waistWidth/2} 170 L${150+bottom/2} ${bottomY} L${150-bottom/2} ${bottomY} L${150-waistWidth/2} 170 Z" fill="#e9dfd0" fill-opacity=".35" stroke="#9c8060" stroke-width="1.8"/>
+<path d="M150 65 V${bottomY}" stroke="#b49a73" stroke-dasharray="4 4"/>
+<text x="150" y="50" text-anchor="middle" font-size="9" fill="#817263">NECKLINE</text>
+<text x="150" y="160" text-anchor="middle" font-size="8" fill="#817263">WAISTLINE</text>
+`;
+}
 
- let pattern=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
- <rect width="900" height="650" fill="#fffefa"/>
- <text x="35" y="40" font-size="21" font-family="serif">BI CUTTIQUE — ${selected.toUpperCase()} PATTERN</text>
- <text x="35" y="65" font-size="12" fill="#777">MEASUREMENT-BASED DRAFT · NOT A VERIFIED PRODUCTION PATTERN</text>
- <g fill="#eee9df" stroke="#252522" stroke-width="2">
- <path d="M80 140 L230 140 L255 390 L55 390Z"/>
- <path d="M330 140 L480 140 L505 390 L305 390Z"/>
- <path d="M590 160 L750 160 L750 300 L590 300Z"/>
- </g>
- <g stroke="#a28b72" stroke-dasharray="6 5" fill="none">
- <path d="M155 140 V390 M405 140 V390 M670 160 V300"/>
- </g>
- <g fill="#242321" font-size="14" font-family="sans-serif">
- <text x="120" y="415">FRONT PIECE</text>
- <text x="370" y="415">BACK PIECE</text>
- <text x="620" y="325">EXTRA PIECE</text>
- <text x="55" y="475">Bust: ${b} cm</text>
- <text x="55" y="500">Waist: ${wa} cm</text>
- <text x="55" y="525">Hips: ${hip} cm</text>
- <text x="55" y="550">Height: ${h} cm</text>
- <text x="55" y="575">Weight: ${w} kg</text>
- <text x="55" y="615" font-size="11">SCHEMATIC PREVIEW — NOT TO SCALE. TEST FIT BEFORE CUTTING FABRIC.</text>
- </g>
- </svg>`;
-
- currentSVG=pattern;
- document.getElementById('patternResult').innerHTML=pattern;
- document.getElementById('status').textContent=
- 'Design created. Measurements and schematic are ready for review. This is a visual prototype, not a validated sewing pattern.';
- document.getElementById('patterns').scrollIntoView({behavior:'smooth'});
+currentSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">${svg}</svg>`;
+document.getElementById('patternSvg').innerHTML=svg;
+document.getElementById('patternName').textContent=title;
 }
 
 function downloadPattern(){
- if(!currentSVG){
-   alert('Generate your design first.');
-   return;
- }
- let blob=new Blob([currentSVG],{type:'image/svg+xml'});
- let url=URL.createObjectURL(blob);
- let a=document.createElement('a');
- a.href=url;
- a.download='bi-cuttique-pattern.svg';
- a.click();
- URL.revokeObjectURL(url);
+if(!currentSVG){alert('Generate a pattern first.');return;}
+const blob=new Blob([currentSVG],{type:'image/svg+xml'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='CUTTIQUE-pattern.svg';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function printPattern(){
+if(!currentSVG){alert('Generate a pattern first.');return;}
+const win=window.open('','_blank');
+if(!win){alert('Please allow pop-ups.');return;}
+win.document.write('<html><head><title>CUTTIQUE Pattern</title></head><body style="text-align:center;font-family:Georgia"><h1>CUTTIQUE.</h1>'+currentSVG+'</body></html>');
+win.document.close();
+win.print();
 }
 </script>
+
 </body>
 </html>
