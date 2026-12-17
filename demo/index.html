@@ -82,37 +82,147 @@ label{display:block;font-size:10px;letter-spacing:.25em;text-transform:uppercase
 .sk .dt line,.sk .dt path,.sk .dt circle{fill:none;stroke:var(--ink);stroke-width:1.1}
 .sk .dm line{stroke:var(--accent);stroke-width:1}
 .sk .dm text{fill:var(--accent);font:500 11px var(--sans);text-anchor:middle}
+.sk .pattern-hotspot{cursor:pointer;outline:none}
+.sk .pattern-hotspot circle{fill:var(--card);stroke:var(--accent);stroke-width:2}
+.sk .pattern-hotspot text{fill:var(--accent);font:600 16px var(--sans);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.sk .pattern-hotspot:hover circle,.sk .pattern-hotspot:focus circle{fill:var(--accent);stroke:var(--card);stroke-width:3}
+.sk .pattern-hotspot:hover text,.sk .pattern-hotspot:focus text{fill:var(--card)}
+.sk .pattern-hint{margin:0;padding:0 10px 12px;text-align:center;color:var(--mute);font-size:11px}
+.pattern-dialog{width:min(920px,calc(100% - 28px));max-width:none;max-height:min(90vh,900px);padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pattern-dialog::backdrop{background:rgba(22,19,16,.68)}
+.pattern-dialog[open]{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}
+.pattern-zoom{min-height:450px;overflow:hidden;background:color-mix(in srgb,var(--accent) 10%,var(--card));border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.pattern-zoom svg{width:100%;height:100%;max-height:76vh}
+.pattern-zoom .gm{fill:var(--t);fill-opacity:.8;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.pattern-zoom .gh{fill:none;stroke:var(--mute);stroke-dasharray:5 4;stroke-width:1.3}
+.pattern-zoom .dt line,.pattern-zoom .dt path,.pattern-zoom .dt circle{fill:none;stroke:var(--ink);stroke-width:1.1}
+.pattern-zoom .dm line{stroke:var(--accent);stroke-width:1}
+.pattern-zoom .dm text{fill:var(--accent);font:500 11px var(--sans);text-anchor:middle}
+.pattern-detail{padding:36px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.pattern-detail h3{font:italic 400 36px/1.1 var(--serif);margin:8px 0}
+.pattern-detail p{font-size:13px;color:var(--mute)}
+.pattern-value{font:400 44px/1.2 var(--serif);margin:16px 0 4px}
+.pattern-pairs{border-top:1px solid var(--line);margin:14px 0}
+.pattern-pairs div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.pattern-pairs dt{color:var(--mute)}.pattern-pairs dd{margin:0;font-weight:500}
+.pattern-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:24px/1 var(--sans);cursor:pointer}
+.pattern-disclaimer{font-size:11px!important}
 .sk .spec{padding:34px}
 .spec h4{font:italic 400 32px var(--serif);margin:6px 0 4px}
 .spec table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0}
 .spec td{padding:10px 0;border-bottom:1px solid var(--line)}
 .spec td:last-child{text-align:right;font:500 18px var(--serif)}
 .lg{font-size:12px;color:var(--mute)}
-@media(max-width:820px){.sk{grid-template-columns:1fr}.sk .fig{border-right:0;border-bottom:1px solid var(--ink)}}
+@media(max-width:820px){.sk{grid-template-columns:1fr}.sk .fig{border-right:0;border-bottom:1px solid var(--ink)}.pattern-dialog[open]{grid-template-columns:1fr}.pattern-zoom{min-height:44vh;max-height:48vh;border-right:0;border-bottom:1px solid var(--line)}.pattern-zoom svg{max-height:44vh}.pattern-detail{padding:26px}.pattern-detail h3{font-size:30px}}
 footer{border-top:3px double var(--ink);padding:36px 0 50px;text-align:center;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
 footer big{display:block;font:900 30px var(--serif);letter-spacing:.1em;color:var(--ink);margin-bottom:8px}
 @media(max-width:820px){.hero,.mgrid,.rmain{grid-template-columns:1fr}.rbig{border-right:0;border-bottom:1px solid var(--ink)}.hero-art{max-width:320px}.top a{margin-left:12px}}
+body{--bg:#f8f5ef;--ink:#191613;--mute:#756e64;--line:#dfd7ca;--card:#fffdf9;--accent:#9a7652}
+.wrap{max-width:1320px}
+.top{font-size:10px;letter-spacing:.18em;padding:16px 0}
+.top nav{display:flex;gap:8px}.top a{margin-left:20px}
+.mast{text-align:left;padding:18px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between}
+.mast h1{font-size:34px;letter-spacing:.16em;font-weight:700}
+.mast p{font-size:9px;letter-spacing:.28em;margin:0}
+.hero{width:100vw;min-height:min(820px,calc(100svh - 110px));margin-left:calc(50% - 50vw);padding:90px max(7vw,calc((100vw - 1180px)/2));display:flex;align-items:center;position:relative;overflow:hidden;background:#b9ad9b url("https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=2400&q=90") center 38%/cover no-repeat;background-blend-mode:luminosity;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,14,.62),rgba(20,17,14,.2) 53%,transparent 78%)}
+.hero>div:first-child{position:relative;z-index:1;max-width:690px}
+.hero .kicker{color:#ead8bc;letter-spacing:.3em}
+.hero h2{font-size:clamp(54px,8.2vw,112px);letter-spacing:-.035em;line-height:.98;text-transform:uppercase;margin:22px 0}
+.hero h2 em{color:#e6d1b3}
+.hero p{color:#f5eee4;max-width:520px;font-size:16px;letter-spacing:.035em}
+.hero .btn{background:#eee3d2;border-color:#eee3d2;color:#211d18;margin-top:8px}
+.hero .btn:hover{background:transparent;color:#fff}
+.hero-art{display:none}
+.editorial{padding:105px 0 90px}
+.editorial-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.editorial-heading h3,.atelier-copy h3{font:400 clamp(38px,5vw,68px)/1.04 var(--serif);margin:8px 0 0;max-width:620px}
+.editorial-heading p{max-width:310px;color:var(--mute);font-size:13px;margin:0}
+.campaign-grid{display:grid;grid-template-columns:1.04fr .76fr 1fr;gap:16px;align-items:start}
+.campaign-card{margin:0;position:relative;overflow:hidden;background:#e8e0d4}
+.campaign-card:nth-child(2){margin-top:76px}
+.campaign-card:nth-child(3){margin-top:30px}
+.campaign-card img{width:100%;height:clamp(320px,47vw,610px);object-fit:cover;display:block;filter:grayscale(.76) sepia(.18) contrast(.96);transition:transform .8s}
+.campaign-card:nth-child(2) img{height:clamp(270px,38vw,500px)}
+.campaign-card:nth-child(3) img{height:clamp(300px,42vw,550px)}
+.campaign-card:hover img{transform:scale(1.025)}
+.campaign-card figcaption{padding:14px 2px 0;display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.campaign-card figcaption span:last-child{color:var(--mute)}
+.atelier{width:100vw;margin-left:calc(50% - 50vw);min-height:600px;display:flex;align-items:center;position:relative;background:#b9ad9b url("https://images.unsplash.com/photo-1550614000-4895a10e1bfd?auto=format&fit=crop&w=2200&q=88") center 42%/cover no-repeat;background-blend-mode:luminosity;color:white}
+.atelier:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,20,17,.66),rgba(24,20,17,.2) 68%,transparent)}
+.atelier-copy{position:relative;z-index:1;padding:80px max(7vw,calc((100vw - 1180px)/2));max-width:820px}
+.atelier-copy .kicker{color:#ead8bc}
+.atelier-copy h3{font-size:clamp(42px,6.6vw,82px);margin:16px 0 18px}
+.atelier-copy p{color:#f1e9de;max-width:470px;margin-bottom:28px}
+.atelier-copy .btn{background:#eee3d2;border-color:#eee3d2;color:#211d18}
+.sec{padding:78px 0;border-top:0}
+.sec-h{margin-bottom:30px}
+.sec-h h3{font-size:clamp(34px,4.7vw,58px)}
+.cat{background:var(--card);border-color:#e7dfd3}
+.cat:hover{border-color:var(--accent)}
+.tips{background:#f1ece3;border:0}
+footer{border-top:1px solid var(--line)}
+@media(max-width:820px){
+  .mast{padding:14px 0}.mast h1{font-size:27px}.mast p{letter-spacing:.16em}
+  .hero{min-height:78svh;padding:72px 26px;background-position:58% center}
+  .hero:before{background:linear-gradient(90deg,rgba(20,17,14,.58),rgba(20,17,14,.2) 82%)}
+  .hero h2{font-size:clamp(50px,12vw,80px)}
+  .editorial{padding:72px 0}
+  .editorial-heading{display:block}.editorial-heading p{margin-top:14px}
+  .campaign-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .campaign-card:nth-child(2){margin-top:50px}
+  .campaign-card:nth-child(3){grid-column:1/-1;margin:0 auto;width:76%}
+  .campaign-card img,.campaign-card:nth-child(2) img{height:clamp(260px,68vw,460px)}
+  .campaign-card:nth-child(3) img{height:clamp(300px,80vw,520px)}
+  .atelier{min-height:540px;background-position:58% center}
+  .atelier-copy{padding:66px 26px}
+}
+@media(max-width:520px){
+  .top{font-size:8px;letter-spacing:.12em}.top a{margin-left:10px}
+  .mast p{font-size:8px}
+  .hero{min-height:75svh;padding:54px 22px;background-position:61% center}
+  .hero p{font-size:14px}
+  .campaign-grid{grid-template-columns:1fr}
+  .campaign-card:nth-child(2),.campaign-card:nth-child(3){margin:0;width:100%}
+  .campaign-card img,.campaign-card:nth-child(2) img,.campaign-card:nth-child(3) img{height:110vw;max-height:520px}
+  .atelier{min-height:500px;background-position:62% center}
+  .sec{padding:62px 0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span>Хаврын цуглуулга · 2027</span><nav><a href="#collection">Цуглуулга</a><a href="#measure">Хэмжээс</a><a href="#result">Үр дүн</a></nav></div>
+  <div class="top"><span>Хаврын цуглуулга · 2027</span><nav><a href="collection.html">Загвар сонгох</a><a href="#measure">Хэмжээс</a><a href="#result">Үр дүн</a></nav></div>
   <header class="mast"><h1>CUTTIQUE</h1><p>Хувцасны хэмжээний студи</p></header>
 
   <section class="hero">
     <div>
-      <div class="kicker">№ 01 · Өөрийн хэмжээгээ мэд</div>
-      <h2>Таны биед яг таарах <em>хэмжээ</em></h2>
-      <p>Хувцасны төрлөө сонгоод, биеийн хэмжээсээ оруулаарай. Даашинз, пальто, жинс, дээл — бүгдэд нь хамгийн тохиромжтой хэмжээг секундын дотор санал болгоно.</p>
-      <p><a class="btn" href="#collection">Эхлэх</a></p>
+      <div class="kicker">CUTTIQUE ATELIER · MADE FOR YOU</div>
+      <h2>The art of<br>perfect <em>fit</em></h2>
+      <p>Your measurements. Your design. Your perfect pattern.</p>
+      <p><a class="btn" href="collection.html">Discover your fashion</a></p>
     </div>
-    <div class="hero-art"><b>VOL. 01</b><svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path id="heroP" d=""/></svg><span>Элегант · Цэвэр · Төгс</span></div>
   </section>
 
-  <section class="sec" id="collection">
-    <div class="sec-h"><div><div class="kicker">Алхам 1</div><h3>Цуглуулга сонгох</h3></div>
-      <div class="seg" id="gseg"><button data-g="w" class="on">Эмэгтэй</button><button data-g="m">Эрэгтэй</button></div></div>
-    <div class="grid" id="cats"></div>
+  <section class="editorial wrap" aria-labelledby="editorial-title">
+    <div class="editorial-heading">
+      <div><div class="kicker">The CUTTIQUE edit · 01</div><h3 id="editorial-title">Elegance, in every silhouette</h3></div>
+      <p>Runway-inspired silhouettes, soft tailoring, and the quiet confidence of a piece made to fit you.</p>
+    </div>
+    <div class="campaign-grid">
+      <figure class="campaign-card"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1100&q=88" alt="Model in an elegant evening dress" loading="lazy"><figcaption><span>01 · Evening allure</span><span>Atelier collection</span></figcaption></figure>
+      <figure class="campaign-card"><img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1000&q=88" alt="Monochrome editorial portrait in refined tailoring" loading="lazy"><figcaption><span>02 · Soft structure</span><span>Spring / Summer</span></figcaption></figure>
+      <figure class="campaign-card"><img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=1100&q=88" alt="Designer-inspired feminine silhouette in a neutral studio" loading="lazy"><figcaption><span>03 · Modern romance</span><span>Atelier notes</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="atelier" aria-labelledby="atelier-title">
+    <div class="atelier-copy">
+      <div class="kicker">Designed around you</div>
+      <h3 id="atelier-title">Your form.<br>Your fashion.</h3>
+      <p>Begin with your measurements. Discover the silhouette, ease, and size that make a design feel entirely your own.</p>
+      <a class="btn" href="#measure">Enter the atelier</a>
+    </div>
   </section>
 
   <section class="sec" id="measure">
@@ -147,6 +257,18 @@ footer big{display:block;font:900 30px var(--serif);letter-spacing:.1em;color:va
     <div class="all" id="all"></div>
   </section>
 </div>
+<dialog class="pattern-dialog" id="patternDialog" aria-labelledby="patternTitle">
+  <div class="pattern-zoom" id="patternZoom"></div>
+  <section class="pattern-detail">
+    <button class="pattern-close" id="patternClose" type="button" aria-label="Хаах">×</button>
+    <div class="kicker" id="patternCategory"></div>
+    <h3 id="patternTitle"></h3>
+    <p id="patternDescription"></p>
+    <div class="pattern-value" id="patternValue"></div>
+    <dl class="pattern-pairs" id="patternPairs"></dl>
+    <p class="pattern-disclaimer">Энэ бол таны оруулсан хэмжээсээр тооцсон тайлбарлах эскиз. Үйлдвэрлэлийн эсгүүрт оёдлын нөөц болон мэргэжлийн тааруулга шаардлагатай.</p>
+  </section>
+</dialog>
 <footer><big>CUTTIQUE</big>Хэмжээ нь лавлагаа бөгөөд брэнд бүрийн хэмжээний хүснэгт өөр байж болно</footer>
 
 <script>
@@ -160,7 +282,6 @@ knit:"M32 14L44 10Q50 20 56 10L68 14L92 80L80 84L68 50L68 100L32 100L32 50L20 84
 shirt:"M30 18L42 12L50 26L58 12L70 18L90 34L78 46L70 40L70 104L30 104L30 40L22 46L10 34ZM50 26L50 104",
 jump:"M38 8L46 8L50 18L54 8L62 8L72 30L64 40L64 60L72 114L54 114L50 68L46 114L28 114L36 60L36 40L28 30Z",
 deel:"M40 8L60 8L88 30L80 62L72 56L76 114L24 114L28 56L20 62L12 30ZM42 8L74 60M26 62L74 62"};
-document.getElementById("heroP").setAttribute("d",P.coat);
 var CATS=[
 {id:"dress",n:"Даашинз",e:"Dresses",g:"w",s:"dress",t:"#c9a9a6",u:["bust","hips"],o:0,len:1},
 {id:"coat",n:"Пальто",e:"Coats",g:"u",s:"coat",t:"#b7a58b",u:["bust"],o:1,len:1,note:"Дотор нь сүлжмэл өмсөхөд зориулж нэг хэмжээ сул авсан."},
@@ -180,14 +301,12 @@ var CH={w:{bust:[84,88,94,100,108,116],waist:[66,70,76,82,90,98],hips:[92,96,102
         m:{bust:[88,96,104,112,120,128],waist:[72,80,88,96,104,112],hips:[93,98,104,110,116,122]}};
 var LBL={bust:"цээж",waist:"бэлхүүс",hips:"ташаа"};
 var S={g:"w",sel:"dress",f:1,d:null};
+var pageParams=new URLSearchParams(window.location.search),requestedGender=pageParams.get("gender"),requestedCategory=pageParams.get("category");
+if(requestedGender==="w"||requestedGender==="m")S.g=requestedGender;
+if(CATS.some(function(c){return c.id===requestedCategory&&(c.g==="u"||c.g===S.g)}))S.sel=requestedCategory;
 var $=function(i){return document.getElementById(i)};
 function vis(){return CATS.filter(function(c){return c.g==="u"||c.g===S.g})}
 function idxOf(v,b){for(var i=0;i<b.length;i++){if(v<b[i])return i}return 6}
-function svg(k){return '<svg viewBox="0 0 100 120"><path d="'+P[k]+'"/></svg>'}
-function drawCats(){
-  var v=vis();if(!v.some(function(c){return c.id===S.sel}))S.sel=v[0].id;
-  $("cats").innerHTML=v.map(function(c,i){return '<button class="cat'+(c.id===S.sel?' on':'')+'" data-id="'+c.id+'" style="--t:'+c.t+'"><span class="no">№ '+String(i+1).padStart(2,"0")+'</span>'+svg(c.s)+'<h4>'+c.n+'</h4><small>'+c.e+'</small></button>'}).join("");
-}
 function lenTxt(){
   var h=S.d.h;if(S.g==="w")return h<160?"Petite (намхан)":h>=175?"Tall (өндөр)":"Regular (дундаж)";
   return h<170?"Short (намхан)":h>=186?"Tall (өндөр)":"Regular (дундаж)";
@@ -254,6 +373,13 @@ function sketch(c,r){
   if(waist)dims+=dm(gw,wy+18,"Бэлхүүс "+Math.round(W+e)+" см");
   if(hips)dims+=dm(gh,hy+6,"Ташаа "+Math.round(H+e)+" см");
   dims+='<g class="dm"><line x1="'+xL+'" y1="'+top+'" x2="'+xL+'" y2="'+hemY+'"/><line x1="'+(xL-5)+'" y1="'+top+'" x2="'+(xL+5)+'" y2="'+top+'"/><line x1="'+(xL-5)+'" y1="'+hemY+'" x2="'+(xL+5)+'" y2="'+hemY+'"/><text transform="translate('+(xL+15)+' '+((top+hemY)/2)+') rotate(-90)">Урт '+lenCm+' см</text></g>';
+  function hotspot(part,x,y,label){return '<g class="pattern-hotspot" role="button" tabindex="0" data-pattern-part="'+part+'" aria-label="'+label+' дэлгэрэнгүй"><circle cx="'+x+'" cy="'+y+'" r="18"/><text x="'+x+'" y="'+y+'">+</text></g>'}
+  var hot="";
+  if(sl)hot+=hotspot("sleeve",cx+sg+Math.min(24,ls*.12),y0+45,"Ханцуй");
+  if(chest)hot+=hotspot("bust",cx+Math.min(gb*.38,48),arm+24,"Цээж");
+  if(waist)hot+=hotspot("waist",cx+Math.min(gw*.7,65),wy+4,"Бэлхүүс");
+  if(hips)hot+=hotspot("hips",cx+Math.min(gh*.72,76),hy+15,"Ташаа");
+  hot+=hotspot("length",Math.min(xL-12,425),(top+hemY)/2,"Урт");
   var rows=[["Хэмжээ",SZ[r.i]+" · EU "+EU[S.g][r.i]]];
   if(chest)rows.push(["Цээж (хувцас)",Math.round(B+e)+" см"]);
   if(waist)rows.push(["Бэлхүүс",Math.round(W+e)+" см"]);
@@ -261,10 +387,53 @@ function sketch(c,r){
   rows.push([bot||id==="jump"?"Өмсгөлийн урт":"Урт",lenCm+" см"]);
   if(sl)rows.push(["Ханцуй",(sl===1?18:Math.round(ls/k))+" см"]);
   rows.push(["Сул зай",e+" см"]);
-  return '<div class="fig" style="--t:'+c.t+'"><svg viewBox="0 0 460 780" role="img" aria-label="Хувцасны эскиз">'+out+dims+'</svg></div>'
+  return '<div class="fig" style="--t:'+c.t+'"><svg viewBox="0 0 460 780" role="group" aria-label="Хувцасны эскиз">'+out+dims+hot+'</svg><p class="pattern-hint">Эскиз дээрх + тэмдэглэгээг дарж хэсгийг томруулна</p></div>'
    +'<div class="spec"><div class="kicker">Таны эскиз</div><h4>'+c.n+' · '+SZ[r.i]+'</h4><p class="lg">Таны биеийн хэмжээсээр зурсан загвар.</p><table>'
    +rows.map(function(q){return '<tr><td>'+q[0]+'</td><td>'+q[1]+'</td></tr>'}).join("")
    +'</table><p class="lg">Тасархай шугам — таны бие · Тасралтгүй шугам — хувцас</p></div>';
+}
+function openPatternDetail(part){
+  if(!S.d)return;
+  var c=CATS.filter(function(item){return item.id===S.sel})[0],r=calc(c),svg=$("sk").querySelector("svg");
+  if(!svg)return;
+  var d=S.d,k=4,cx=230,y0=92,arm=y0+.13*d.h*k,wy=y0+.215*d.h*k,hy=y0+.3*d.h*k;
+  var bot=c.id==="pants"||c.id==="jeans"||c.id==="skirt"||c.id==="active";
+  var ease=(c.id==="active"?[-6,-2,4]:bot?[2,6,12]:[4,10,18])[S.f]+(c.id==="coat"?8:0);
+  var sleeveLength=c.id==="tee"?18:Math.round(.33*d.h);
+  var hemY=c.id==="skirt"?y0+.52*d.h*k:bot||c.id==="jump"?y0+.78*d.h*k:y0+(c.id==="dress"?.58:c.id==="coat"?.62:c.id==="blazer"?.44:c.id==="shirt"?.42:c.id==="knit"?.38:c.id==="deel"?.7:.39)*d.h*k;
+  var top=bot?wy-6:y0,length=Math.round((hemY-top)/k),crop;
+  var title,description,value,pairs=[];
+  if(part==="sleeve"){
+    title="Ханцуйны дэлгэрэнгүй";description="Таны сонгосон загварын ханцуйны тооцоолсон урт.";value=sleeveLength+" см";
+    pairs=[["Загвар",c.n],["Хэв маяг",["Нарийн","Стандарт","Сул"][S.f]],["Тооцоолол","Биеийн өндрөөр"]];
+    var cuff=c.id==="tee"?18:.33*d.h;
+    crop=[cx+Math.max(d.bust/4*k*.85-30,30),y0-4,150,Math.max(190,cuff*k+75)];
+  }else if(part==="bust"){
+    title="Цээжний өргөн";description="Цээжний үндсэн тойрог дээр сонгосон өмсгөлтийн сул зайг нэмэв.";value=Math.round(d.bust+ease)+" см";
+    pairs=[["Таны биеийн цээж",d.bust+" см"],["Эсгүүрийн тойрог",Math.round(d.bust+ease)+" см"],["Нэмсэн сул зай",ease+" см"]];
+    crop=[cx-145,arm-70,290,190];
+  }else if(part==="waist"){
+    title="Бэлхүүсний өргөн";description="Таны бэлхүүсний хэмжээнд загварын сул зайг нэмж тооцов.";value=Math.round(d.waist+ease)+" см";
+    pairs=[["Таны биеийн бэлхүүс",d.waist+" см"],["Эсгүүрийн тойрог",Math.round(d.waist+ease)+" см"],["Нэмсэн сул зай",ease+" см"]];
+    crop=[cx-140,wy-78,280,185];
+  }else if(part==="hips"){
+    title="Ташааны өргөн";description="Таны ташааны хэмжээнд загварын сул зайг нэмж тооцов.";value=Math.round(d.hips+ease)+" см";
+    pairs=[["Таны биеийн ташаа",d.hips+" см"],["Эсгүүрийн тойрог",Math.round(d.hips+ease)+" см"],["Нэмсэн сул зай",ease+" см"]];
+    crop=[cx-155,hy-85,310,210];
+  }else{
+    title=bot||c.id==="jump"?"Өмсгөлийн урт":"Хувцасны урт";description="Өндрийн хэмжээс болон сонгосон хувцасны төрлөөр гаргасан урт.";value=length+" см";
+    pairs=[["Таны өндөр",d.h+" см"],["Загвар",c.n],["Урт",length+" см"]];
+    crop=[cx-140,top-28,280,hemY-top+65];
+  }
+  $("patternCategory").textContent=c.n+" · "+SZ[r.i]+" хэмжээ";
+  $("patternTitle").textContent=title;
+  $("patternDescription").textContent=description;
+  $("patternValue").textContent=value;
+  var pairList=$("patternPairs");pairList.textContent="";
+  pairs.forEach(function(pair){var row=document.createElement("div"),term=document.createElement("dt"),detail=document.createElement("dd");term.textContent=pair[0];detail.textContent=pair[1];row.appendChild(term);row.appendChild(detail);pairList.appendChild(row)});
+  var zoom=svg.cloneNode(true);zoom.style.setProperty("--t",c.t);zoom.setAttribute("viewBox",crop.join(" "));zoom.setAttribute("aria-label",title+" томруулсан эскиз");zoom.querySelectorAll(".pattern-hotspot").forEach(function(node){node.remove()});
+  $("patternZoom").textContent="";$("patternZoom").appendChild(zoom);
+  $("patternDialog").showModal();
 }
 function render(){
   if(!S.d)return;
@@ -288,13 +457,11 @@ function render(){
   $("sk").innerHTML=sketch(c,r);
   $("all").innerHTML=vis().map(function(x){var q=calc(x);return '<button class="mini'+(x.id===S.sel?' on':'')+'" data-id="'+x.id+'"><small>'+x.n+'</small><b>'+SZ[q.i]+'</b></button>'}).join("");
 }
-$("cats").addEventListener("click",function(e){
-  var b=e.target.closest(".cat");if(!b)return;S.sel=b.dataset.id;drawCats();
-  if(S.d){render();$("result").scrollIntoView()}else{$("measure").scrollIntoView()}
-});
-$("all").addEventListener("click",function(e){var b=e.target.closest(".mini");if(!b)return;S.sel=b.dataset.id;drawCats();render()});
-$("gseg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.g=b.dataset.g;
-  [].forEach.call($("gseg").children,function(x){x.classList.toggle("on",x===b)});drawCats();render()});
+$("all").addEventListener("click",function(e){var b=e.target.closest(".mini");if(!b)return;S.sel=b.dataset.id;render()});
+$("sk").addEventListener("click",function(e){var target=e.target.closest("[data-pattern-part]");if(target)openPatternDetail(target.dataset.patternPart)});
+$("sk").addEventListener("keydown",function(e){var target=e.target.closest("[data-pattern-part]");if(target&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPatternDetail(target.dataset.patternPart)}});
+$("patternClose").addEventListener("click",function(){$("patternDialog").close()});
+$("patternDialog").addEventListener("click",function(e){if(e.target===$("patternDialog"))$("patternDialog").close()});
 $("fseg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.f=+b.dataset.f;
   [].forEach.call($("fseg").children,function(x){x.classList.toggle("on",x===b)});render()});
 var R={h:[140,210,"Өндөр"],w:[35,180,"Жин"],bust:[66,150,"Цээж"],waist:[50,140,"Бэлхүүс"],hips:[70,160,"Ташаа"]};
@@ -310,7 +477,6 @@ $("go").addEventListener("click",function(){
   try{localStorage.setItem("cuttique",JSON.stringify(d))}catch(e){}
 });
 try{var sv=JSON.parse(localStorage.getItem("cuttique")||"null");if(sv){for(var k in sv){if($(k))$(k).value=sv[k]}}}catch(e){}
-drawCats();
 </script>
 </body>
 </html>
